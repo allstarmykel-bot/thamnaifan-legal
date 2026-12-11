@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1f6b33">
+<title>แผนไทยใกล้บ้าน · ThaiMed Near Me</title>
+<meta name="description" content="จองคิวแพทย์แผนไทย รพ.สต. สังกัด อบจ.มหาสารคาม">
+<meta property="og:title" content="แผนไทยใกล้บ้าน · ThaiMed Near Me">
+<meta property="og:description" content="ค้นหาง่าย จองสะดวก ดูแลสุขภาพใกล้บ้าน">
+<link rel="icon" href="logo.png">
+<link rel="apple-touch-icon" href="logo.png">
+<style>
+html,body{margin:0;height:100%;background:#eef5ea;overflow:hidden}
+#app{position:fixed;inset:0;width:100%;height:100%;border:0;display:block}
+#ld{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#eef5ea;font-family:Prompt,Sarabun,system-ui,sans-serif;color:#2e7d32;font-size:18px;transition:opacity .3s}
+#ld img{width:72px;height:72px;border-radius:50%;background:#fff}
+.sp{width:34px;height:34px;border:4px solid #cfe3c9;border-top-color:#2e7d32;border-radius:50%;animation:s 1s linear infinite}@keyframes s{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<div id="ld"><img src="logo.png" alt=""><div class="sp"></div>กำลังเปิดแบบฟอร์ม…</div>
+<script>
+(function(){
+  var API='https://script.google.com/macros/s/AKfycbwb3mUjEOHMDOBhQ53bbPVg9H6AhW-d1w0Pfj8Uh002VGrPrc6FlHk6Pa2XrBaRHnSo/exec';
+  var q=new URLSearchParams(location.search), go=q.get('go')||'';
+  if(['book','check','home','find'].indexOf(go)<0) go='';
+  var f=document.createElement('iframe');
+  f.id='app'; f.title='แผนไทยใกล้บ้าน';
+  f.allow='geolocation; clipboard-write';
+  f.src=API+(go?'?go='+go:'?site=1');
+  f.onload=function(){ setTimeout(function(){ var l=document.getElementById('ld'); l.style.opacity=0; setTimeout(function(){l.remove();},300); },400); };
+  document.body.appendChild(f);
+})();
+</script>
+</body>
+</html>
