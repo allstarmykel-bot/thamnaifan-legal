@@ -24,7 +24,7 @@ html,body{margin:0;height:100%;background:#eef5ea;overflow:hidden}
 (function(){
   var API='https://script.google.com/macros/s/AKfycbwb3mUjEOHMDOBhQ53bbPVg9H6AhW-d1w0Pfj8Uh002VGrPrc6FlHk6Pa2XrBaRHnSo/exec';
   var q=new URLSearchParams(location.search), go=q.get('go')||'';
-  if(['book','check','home','find'].indexOf(go)<0) go='';
+  if(['book','check','home','find','manual','contact'].indexOf(go)<0) go='';
   var f=document.createElement('iframe');
   f.id='app'; f.title='แผนไทยใกล้บ้าน';
   f.allow='geolocation; clipboard-write';
